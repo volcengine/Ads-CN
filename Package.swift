@@ -28,23 +28,23 @@ let package = Package(
     targets: [
         .binaryTarget(
             name: "BUAdSDK",
-            url: "\(mainURL)/BUAdSDK/7.8.1.5/BUAdSDK.zip",
-            checksum: "f559ff7cd40df5020148acb2a4b08ebfa10601c8a77e8435b3b5bdeaa97f4297"
+            url: "\(mainURL)/BUAdSDK/7.9.0.5/BUAdSDK.zip",
+            checksum: "6873d73702e3090ac3631bbd54cb3d9043dc688560ac7c7cb511577b45213028"
         ),
         .binaryTarget(
             name: "BUAdLive",
-            url: "\(mainURL)/BUAdLive/7.8.1.5/BUAdLive.zip",
-            checksum: "88dcec7f72567da84c7555e2196776ed0c494c5706a0bf670178b6c1c44d3d45"
+            url: "\(mainURL)/BUAdLive/7.9.0.5/BUAdLive.zip",
+            checksum: "0b49912c95a33aebd3b40284e841320c4c8fd49ddb687d84dbbb6afa784729b0"
         ),
         .binaryTarget(
             name: "CSJMediation",
-            url: "\(mainURL)/CSJMediation/7.8.1.5/CSJMediation.zip",
-            checksum: "0a951d48c7870fee830d3ddcf113bbc1a5675b9fbd027994ded61780145f034b"
+            url: "\(mainURL)/CSJMediation/7.9.0.5/CSJMediation.zip",
+            checksum: "4387a3872c673441b2fe928e743cd43cabde29e3b6e556e25e17d9ce7577f936"
         ),
         .binaryTarget(
             name: "BUAdTestMeasurement",
-            url: "\(mainURL)/BUAdTestMeasurement/7.8.1.5/BUAdTestMeasurement.zip",
-            checksum: "f7739733555aa9b586d3e8a69e03a78c48cef81228bc8aa11962066979fff015"
+            url: "\(mainURL)/BUAdTestMeasurement/7.9.0.5/BUAdTestMeasurement.zip",
+            checksum: "8cbcf842134fcbd1641268a8a4efdbe3e5eef6b7cf3600175a276dcef0eaef84"
         ),
         .binaryTarget(
             name: "TTSDKCore",
