@@ -9,29 +9,42 @@ let package = Package(
     platforms: [.iOS("12.0")],
     products: [
         .library(
-            name: "Ads-CN",
-            targets: ["Ads-CN", "CSJMediation"]
+            name: "BUAdSDK",
+            targets: ["AdSDK"]
         ),
         .library(
-            name: "Live",
-            targets: ["BUAdLive", "BUTTSDKFramework"]
+            name: "CSJMediation",
+            targets: ["CSJMediation"]
+        ),
+        .library(
+            name: "BUAdLive",
+            targets: ["AdLive"]
+        ),
+        .library(
+            name: "BUAdTestMeasurement",
+            targets: ["AdTestMeasurement"]
         )
     ],
     targets: [
         .binaryTarget(
             name: "BUAdSDK",
-            url: "\(mainURL)/BUAdSDK/7.9.0.5/BUAdSDK.zip",
-            checksum: "6873d73702e3090ac3631bbd54cb3d9043dc688560ac7c7cb511577b45213028"
+            url: "\(mainURL)/BUAdSDK/7.8.1.5/BUAdSDK.zip",
+            checksum: "f559ff7cd40df5020148acb2a4b08ebfa10601c8a77e8435b3b5bdeaa97f4297"
         ),
         .binaryTarget(
             name: "BUAdLive",
-            url: "\(mainURL)/BUAdLive/7.9.0.5/BUAdLive.zip",
-            checksum: "0b49912c95a33aebd3b40284e841320c4c8fd49ddb687d84dbbb6afa784729b0"
+            url: "\(mainURL)/BUAdLive/7.8.1.5/BUAdLive.zip",
+            checksum: "88dcec7f72567da84c7555e2196776ed0c494c5706a0bf670178b6c1c44d3d45"
         ),
         .binaryTarget(
             name: "CSJMediation",
-            url: "\(mainURL)/CSJMediation/7.9.0.5/CSJMediation.zip",
-            checksum: "4387a3872c673441b2fe928e743cd43cabde29e3b6e556e25e17d9ce7577f936"
+            url: "\(mainURL)/CSJMediation/7.8.1.5/CSJMediation.zip",
+            checksum: "0a951d48c7870fee830d3ddcf113bbc1a5675b9fbd027994ded61780145f034b"
+        ),
+        .binaryTarget(
+            name: "BUAdTestMeasurement",
+            url: "\(mainURL)/BUAdTestMeasurement/7.8.1.5/BUAdTestMeasurement.zip",
+            checksum: "f7739733555aa9b586d3e8a69e03a78c48cef81228bc8aa11962066979fff015"
         ),
         .binaryTarget(
             name: "TTSDKCore",
@@ -89,7 +102,7 @@ let package = Package(
             checksum: "4bc1df6aa8084caeb323a75d23a886eeeba2081a1b24525114b80890e1b0ebbd"
         ),
         .target(
-            name: "Ads-CN",
+            name: "AdSDK",
             dependencies: ["BUAdSDK"],
             resources: [
                 .copy("CSJAdSDK.bundle")
@@ -133,8 +146,8 @@ let package = Package(
             ]
         ),
         .target(
-            name: "BUTTSDKFramework",
-            dependencies: ["TTSDKCore", "TTSDKLiveBase", "TTSDKLivePlayerLite", "TTSDKLivePullVolcLog", "TTSDKPlayerCoreLiveLite", "TTSDKReachability", "TTSDKStrategyLite", "TTFFmpeg", "TTSDKTTFFmpegLiveLite", "TTSDKVolcLog", "VolcBaseLog"],
+            name: "AdLive",
+            dependencies: ["BUAdLive", "TTSDKCore", "TTSDKLiveBase", "TTSDKLivePlayerLite", "TTSDKLivePullVolcLog", "TTSDKPlayerCoreLiveLite", "TTSDKReachability", "TTSDKStrategyLite", "TTFFmpeg", "TTSDKTTFFmpegLiveLite", "TTSDKVolcLog", "VolcBaseLog"],
             resources: [
                 .copy("VeLive.bundle"),
                 .copy("ttplayer.metallib")
@@ -155,9 +168,16 @@ let package = Package(
                 .linkedLibrary("xml2")
             ]
         ),
+        .target(
+            name: "AdTestMeasurement",
+            dependencies: ["BUAdTestMeasurement"],
+            resources: [
+                .copy("BUAdTestMeasurement.bundle")
+            ]
+        ),
         .testTarget(
             name: "Ads-CNTests",
-            dependencies: ["Ads-CN"]
+            dependencies: ["AdSDK"]
         )
     ]
 )

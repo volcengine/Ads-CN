@@ -1,5 +1,5 @@
 import XCTest
-@testable import Ads_CN
+@testable import AdSDK
 
 final class Ads_CNTests: XCTestCase {
     func testExample() throws {}
