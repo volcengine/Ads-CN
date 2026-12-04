@@ -1,0 +1,5 @@
+# SwiftPM / Xcode generated workspace state
+.swiftpm/
+
+# macOS
+.DS_Store
